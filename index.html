@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aboodi's Digraph Game</title>
+    <!-- IMPORTANT: The <script type="importmap"> block must be valid JSON.
+       Do NOT add any comments (// or /* */), trailing commas, or other non‐JSON syntax inside it. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://esm.sh/three@0.163.0",
+          "three/": "https://esm.sh/three@0.163.0/",
+          "@dimforge/rapier3d-compat": "https://esm.sh/@dimforge/rapier3d-compat@0.17.3",
+          "miniplex": "https://esm.sh/miniplex@2.0.0",
+          "camera-controls": "https://esm.sh/camera-controls@2.10.1?external=three",
+          "simplex-noise": "https://esm.sh/simplex-noise@4.0.1",
+          "rosebud-threejs-game-engine": "./rosebud-threejs-game-engine.js"
+        }
+      }
+    </script>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #1a1a1a;
+        font-family: "Arial", sans-serif;
+      }
+      canvas {
+        display: block;
+      }
+      #renderDiv {
+        width: 100vw;
+        height: 100vh;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Cover screen with cover photo -->
+    <div id="coverScreen" style="
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: url('https://play.rosebud.ai/assets/Gemini_Generated_Image_8z0gu8z0gu8z0gu8 (1).png?PjgJ') center/contain no-repeat;
+      background-size: 50%;
+      background-color: #87CEEB;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 60px;
+      z-index: 10000;
+      cursor: pointer;
+      transition: opacity 0.5s;
+    " onclick="this.style.opacity='0'; setTimeout(() => this.remove(), 500)">
+      <div style="
+        background: rgba(0,0,0,0.7);
+        padding: 30px 50px;
+        border-radius: 20px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+      ">
+        <h1 style="
+          color: white;
+          font-size: 36px;
+          margin: 0 0 15px 0;
+          font-family: Arial, sans-serif;
+          text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        ">Aboodi's Digraph Game</h1>
+        <p style="
+          color: white;
+          font-size: 20px;
+          margin: 0;
+          font-family: Arial, sans-serif;
+        ">Click anywhere to start! 🎮</p>
+      </div>
+    </div>
+    <canvas id="game-canvas"></canvas>
+    <!-- UI containers -->
+    <div id="uiContainer">
+      <div id="statsPanel"></div>
+    </div>
+    <!-- Engine entrypoint -->
+    <script type="module" src="main.js"></script>
+    <!-- Rosebud platform scripts -->
+    <script src="https://storage.googleapis.com/rosebud_staticfiles/ChatManager.js"></script>
+    <script src="https://storage.googleapis.com/rosebud_staticfiles/ImageGenerator.js"></script>
+    <script src="https://storage.googleapis.com/rosebud_staticfiles/ProgressLogger.js"></script>
+    <script src="https://storage.googleapis.com/rosebud_staticfiles/OGP.js"></script>
+  </body>
+</html>

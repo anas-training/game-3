@@ -1,0 +1,13 @@
+{
+  "name": "Aboodis Digraph Game",
+  "revisionLabel": "Increase digraphs to 10 per level for maximum challenge",
+  "description": "",
+  "mode": "Universal",
+  "exportDate": "2025-11-19T05:42:53.765Z",
+  "assetCount": 25,
+  "assetTypes": [
+    "gltf",
+    "glb",
+    "png"
+  ]
+}
